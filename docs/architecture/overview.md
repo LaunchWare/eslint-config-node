@@ -1,0 +1,49 @@
+# Architecture
+
+One TypeScript module that assembles an ESLint configuration, bundled for ES modules and CommonJS and published to npm.
+
+Current state only. Rationale lives in [decisions](../decisions/).
+
+## Context
+
+- **Consumer projects** install the package and call it from their ESLint config file.
+- **ESLint** loads the returned array and runs the rules.
+- **The rules** come from `@eslint/js`, `eslint-plugin-import-x` and `typescript-eslint`. `eslint-import-resolver-typescript` resolves imports.
+- **npm and GitHub Releases** receive each release.
+
+## Components
+
+- **`src/index.ts`** holds all the source: the `getConfiguration` function and the rules.
+- **`rollup.config.mjs`** builds the two bundles, copies `package.json` into `dist/`, and marks the CommonJS folder as CommonJS. `tsc` then writes the types.
+- **`tests/`** runs ESLint with the shared config on files in `tests/fixtures/`. `tests/tsconfig.json` includes the fixtures so that typescript-eslint can parse them.
+- **`eslint.config.mjs`** lints this repository with its own build, so `pnpm build` must run before `pnpm lint`.
+- **`.github/workflows/release.yml`** is started by hand. It builds, creates a GitHub release tagged with the version in `package.json`, and publishes `dist/` to npm. It does not run the tests or lint, and no other workflow does.
+
+pnpm manages dependencies.
+
+## Contracts
+
+The published package root is `dist/`:
+
+| Path                        | Used for                      |
+| --------------------------- | ----------------------------- |
+| `cjs/eslint-config-node.js` | `main`, for `require`         |
+| `esm/eslint-config-node.js` | `module`, the ES module build |
+| `types/index.d.ts`          | TypeScript types              |
+
+`getConfiguration` takes one object:
+
+| Option                | Meaning                                                                    |
+| --------------------- | -------------------------------------------------------------------------- |
+| `tsconfigRootDir`     | The directory that holds the project's `tsconfig.json`                     |
+| `project`             | Which TypeScript configuration to use, instead of finding it automatically |
+| `allowDefaultProject` | Patterns for files to lint though no `tsconfig.json` includes them         |
+
+It returns `meta` (`name` and `version`) and `configs.recommended`. The behavior of each is in the [Shared config](../product/capabilities/shared-config.md) spec.
+
+`typescript-eslint` is both a dependency and a peer dependency. ESLint, `eslint-plugin-import-x`, the import resolver and TypeScript are peers.
+
+## Invariants
+
+- `project` and the project service are never both set, because typescript-eslint refuses to parse a file when they are. `getConfiguration` chooses one, and `tests/configuration.test.ts` covers each kind of `project` value.
+- A fixture that does not parse fails its test. `tests/lint-fixture.ts` enforces this, because a file that does not parse reports no rule violations.
