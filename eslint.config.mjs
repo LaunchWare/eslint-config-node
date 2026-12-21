@@ -6,9 +6,24 @@ const launchEslint = getLaunchwareConfiguration({
 })
 
 export default [
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
   ...launchEslint.configs.recommended,
   {
-    ignores: ["dist/**/*"],
+    files: ["jest.config.js"],
+    languageOptions: { globals: { module: "writable" } },
+  },
+  {
+    files: ["tests/**/*.ts"],
+    languageOptions: {
+      globals: {
+        __dirname: "readonly",
+        describe: "readonly",
+        expect: "readonly",
+        test: "readonly",
+      },
+    },
+  },
+  {
+    // The fixtures break the rules on purpose.
+    ignores: ["dist/**/*", "tests/fixtures/**/*"],
   },
 ]
