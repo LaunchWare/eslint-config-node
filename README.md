@@ -15,7 +15,7 @@ pnpm add -D @launchware/eslint-config-node
 You need to add the following to your `eslint.config.js` (or equivalent) file:
 
 ```javascript
-const { getConfiguration as getLaunchwareConfiguration } = require("@launchware/eslint-config-node")
+const { getConfiguration: getLaunchwareConfiguration } = require("@launchware/eslint-config-node")
 
 // you need to point to the directory where tsconfig.json resides when you call `getLaunchwareConfiguration`
 const launchEslint = getLaunchwareConfiguration({tsconfigRootDir: __dirname})
@@ -25,3 +25,7 @@ module.exports = [
   ...launchEslint.configs.recommended,
 ]
 ```
+
+## Documentation
+
+What the rules enforce, the options and the known limitations are in the [product overview](docs/product/overview.md).
