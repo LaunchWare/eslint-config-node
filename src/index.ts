@@ -2,15 +2,15 @@ import path from "node:path"
 
 import eslint from "@eslint/js"
 import tsEslintUtils from "@typescript-eslint/utils"
+import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript"
 import eslintPluginImportX from "eslint-plugin-import-x"
 import {
   configs as tsEslintConfigs,
   config as tsEslintConfig,
   parser as tsParser,
+  plugin as tsEslintPlugin,
 } from "typescript-eslint"
-import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript"
 
-// eslint-disable-next-line no-restricted-imports
 import packageJson from "../package.json"
 
 const typeScriptFileGlobs = ["**/*.ts", "**/*.tsx"]
@@ -33,6 +33,11 @@ export const getConfiguration = ({
   project: string | boolean | string[] | null | undefined
   allowDefaultProject: string[] | undefined
 }): ConfigurationOutput => {
+  // typescript-eslint refuses to parse a file when both of these are set.
+  const typeInformationOptions = project
+    ? { project }
+    : { projectService: { allowDefaultProject } }
+
   const flatConfig = tsEslintConfig(
     eslint.configs.recommended,
     eslintPluginImportX.flatConfigs.recommended,
@@ -45,10 +50,7 @@ export const getConfiguration = ({
         parser: tsParser,
         parserOptions: {
           tsconfigRootDir: path.resolve(tsconfigRootDir),
-          project,
-          projectService: {
-            allowDefaultProject,
-          },
+          ...typeInformationOptions,
           ecmaVersion: "latest",
         },
         ecmaVersion: "latest",
@@ -65,6 +67,9 @@ export const getConfiguration = ({
     },
     {
       files: typeScriptFileGlobs,
+      plugins: {
+        "@typescript-eslint": tsEslintPlugin,
+      },
       settings: {
         "import-x/resolver-next": [
           createTypeScriptImportResolver({
