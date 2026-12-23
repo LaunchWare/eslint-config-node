@@ -4,7 +4,10 @@
   "version": "0.2.3",
   "description": "ESLint configuration for LaunchWare node projects",
   "main": "./cjs/eslint-config-node.js",
-  "repository": "https://github.com/LaunchWare/eslint-config-node",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LaunchWare/eslint-config-node.git"
+  },
   "author": "Dan Pickett",
   "license": "MIT",
   "module": "./esm/eslint-config-node.js",
