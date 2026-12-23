@@ -18,7 +18,7 @@ Current state only. Rationale lives in [decisions](../decisions/).
 - **`tests/`** runs ESLint with the shared config on files in `tests/fixtures/`. `tests/tsconfig.json` includes the fixtures so that typescript-eslint can parse them.
 - **`eslint.config.mjs`** lints this repository with its own build, so `pnpm build` must run before `pnpm lint`.
 - **`.github/workflows/release.yml`** is started by hand. It builds, creates a GitHub release tagged with the version in `package.json`, and publishes `dist/` to npm. It does not run the tests or lint, and no other workflow does.
-- **`scripts/`** creates and removes git worktrees, for work on several branches at once. [AGENTS.md](../../AGENTS.md) describes the commands. Nothing in it is published.
+- **`scripts/`** creates and removes git worktrees, for work on several branches at once, and manages stacked pull requests. [AGENTS.md](../../AGENTS.md) describes the commands. Nothing in it is published.
 
 pnpm manages dependencies.
 

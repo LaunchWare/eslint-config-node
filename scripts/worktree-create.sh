@@ -6,10 +6,15 @@ usage() {
   echo ""
   echo "  <branch-name>         Existing branch to check out, or name for new branch with --new"
   echo "  --new                 Create a new branch (defaults to branching from main)"
-  echo "  --base <base-branch>  With --new, the branch to create it from (default: main)"
+  echo "  --base <base-branch>  The branch this one stacks on (default: main). With --new,"
+  echo "                        the branch is created from it: from its local commits when"
+  echo "                        it is a local branch other than main, so a parent another"
+  echo "                        worktree has not pushed yet still counts"
   echo ""
   echo "  Creates a git worktree next to the main checkout, with dependencies"
   echo "  installed and the package built, ready for pnpm test and pnpm lint."
+  echo "  A base other than main is recorded as the branch's stack parent, for"
+  echo "  worktree-restack.sh and stack-link.sh."
   exit 1
 }
 
@@ -35,6 +40,8 @@ done
 
 # shellcheck source=worktree-utils/common.sh
 source "$(dirname "$0")/worktree-utils/common.sh"
+# shellcheck source=worktree-utils/stack.sh
+source "$(dirname "$0")/worktree-utils/stack.sh"
 
 SLUG=$(slugify "$BRANCH")
 WORKTREE_DIR=$(worktree_directory_for "$SLUG")
@@ -52,13 +59,23 @@ echo ""
 
 echo "Creating worktree..."
 if $NEW_BRANCH; then
-  git -C "$REPO_ROOT" fetch origin "$BASE_BRANCH"
-  git -C "$REPO_ROOT" worktree add --no-track "$WORKTREE_DIR" -b "$BRANCH" "origin/$BASE_BRANCH"
+  if [ "$BASE_BRANCH" != "$TRUNK" ] && git -C "$REPO_ROOT" show-ref --verify --quiet "refs/heads/$BASE_BRANCH"; then
+    START_POINT="$BASE_BRANCH"
+  else
+    git -C "$REPO_ROOT" fetch origin "$BASE_BRANCH"
+    START_POINT="origin/$BASE_BRANCH"
+  fi
+  git -C "$REPO_ROOT" worktree add --no-track "$WORKTREE_DIR" -b "$BRANCH" "$START_POINT"
 else
   if ! git -C "$REPO_ROOT" show-ref --verify --quiet "refs/heads/$BRANCH"; then
     git -C "$REPO_ROOT" fetch origin "$BRANCH"
   fi
   git -C "$REPO_ROOT" worktree add "$WORKTREE_DIR" "$BRANCH"
+fi
+
+if [ "$BASE_BRANCH" != "$TRUNK" ]; then
+  set_stack_parent "$BRANCH" "$BASE_BRANCH"
+  echo "Stacked on $BASE_BRANCH"
 fi
 
 # Written straight away so a later failure still leaves a worktree that

@@ -19,3 +19,14 @@ The main checkout lives in a `root` directory, such as `~/work/eslint-config-nod
 - `scripts/worktree-cleanup.sh`: removes every worktree these scripts created, after one confirmation, then prunes stale entries. Branches are kept, and so are worktrees with uncommitted changes
 
 Inside herdr, creating a worktree opens it as a workspace, and removing it closes the workspace.
+
+### Stacked pull requests
+
+A branch that depends on another unmerged one stacks on it, each in its own worktree. The stack lives on GitHub; locally, each branch's parent is `branch.<name>.stack-parent` in git config, which every worktree shares. These scripts need `gh` with the `github/gh-stack` extension, and `jq`.
+
+- `scripts/worktree-create.sh <branch> --new --base <parent-branch>`: stacks the new branch on the parent's local commits, pushed or not, and records the parent
+- `scripts/worktree-restack.sh`, inside a worktree: follows a pull request GitHub retargeted, catches up with a rewrite GitHub made when a lower branch merged, and rebases onto the parent's latest commits. It never pushes; push with `git push --force-with-lease`
+- `scripts/stack-link.sh <top-branch>`: links the pull requests from `main` up to `<top-branch>` into one stack. Open each branch's pull request against its parent first
+- `scripts/stack-merge.sh <pull-request>`: merges that pull request and every open one below it. `gh pr merge` refuses stacked pull requests
+
+Never use `gh stack init`, `add`, `rebase`, `sync` or `submit`. They keep the stack in the current worktree's own git directory, where no other worktree sees it.
