@@ -2,8 +2,7 @@
 #
 # Lists the processes this project can start, so anyone using herdr gets the
 # same catalogue without copying it into their personal config. Started on
-# demand from the project's herdr workspace — including a worktree's workspace,
-# where they run against that worktree's own checkout.
+# demand from the project's herdr workspace.
 #
 # There is deliberately no `cwd`, `label`, or `[[tab]]` here. Where the repo sits
 # on disk and which editor you open are personal, and belong in your own
