@@ -16,5 +16,6 @@ The main checkout lives in a `root` directory, such as `~/work/eslint-config-nod
 
 - `scripts/worktree-create.sh <branch> [--new] [--base main]`: adds the worktree, installs dependencies and builds, so `pnpm test` and `pnpm lint` work straight away
 - `scripts/worktree-remove.sh <branch> [--force]`: removes one worktree. The branch is kept. It refuses when there are uncommitted changes, unless `--force` is given to discard them
+- `scripts/worktree-cleanup.sh`: removes every worktree these scripts created, after one confirmation, then prunes stale entries. Branches are kept, and so are worktrees with uncommitted changes
 
 Inside herdr, creating a worktree opens it as a workspace, and removing it closes the workspace.

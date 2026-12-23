@@ -26,3 +26,16 @@ slugify() {
 uncommitted_changes() {
   git -C "$1" status --porcelain -- . ':(exclude).worktree-meta'
 }
+
+# Worktrees these scripts created: siblings of the main checkout that carry a
+# .worktree-meta. Anything else git knows about is left alone.
+managed_worktrees() {
+  local path
+  git -C "$REPO_ROOT" worktree list --porcelain \
+    | sed -n 's/^worktree //p' \
+    | while IFS= read -r path; do
+        if [ "$(dirname "$path")" = "$PARENT_DIR" ] && [ -f "$path/.worktree-meta" ]; then
+          echo "$path"
+        fi
+      done
+}
