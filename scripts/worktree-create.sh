@@ -108,11 +108,20 @@ echo ""
 # to it as a workspace.
 if [ -n "${HERDR_ENV:-}" ] && command -v herdr > /dev/null 2>&1; then
   echo "   Opening in herdr..."
-  if herdr worktree open \
+  if HERDR_OPENED=$(herdr worktree open \
     --path "$WORKTREE_DIR" \
     --cwd "$REPO_ROOT" \
     --label "$BRANCH" \
-    --focus > /dev/null; then
+    --focus); then
+    # Not herdr's repo_name, which is the main checkout's directory: root.
+    HERDR_PROJECT="eslint-config-node"
+    if command -v herdr-ws > /dev/null 2>&1 && command -v jq > /dev/null 2>&1; then
+      HERDR_WORKSPACE=$(printf '%s' "$HERDR_OPENED" | jq -r '.result.workspace.workspace_id // empty')
+      if [ -n "$HERDR_WORKSPACE" ]; then
+        herdr-ws adopt "$HERDR_PROJECT" --workspace "$HERDR_WORKSPACE" \
+          || echo "   ⚠️  Could not apply the $HERDR_PROJECT workspace manifest"
+      fi
+    fi
     exit 0
   fi
   echo "   ⚠️  herdr could not open the worktree, open it manually"
