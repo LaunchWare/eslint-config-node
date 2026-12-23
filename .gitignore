@@ -1,3 +1,6 @@
 node_modules/**/*
 .pnpm_store/**/*
 dist/**/*
+
+# Written by scripts/worktree-create.sh
+.worktree-meta
