@@ -19,6 +19,7 @@ Current state only. Rationale lives in [decisions](../decisions/).
 - **`eslint.config.mjs`** lints this repository with its own build, so `pnpm build` must run before `pnpm lint`.
 - **`.github/workflows/release.yml`** is started by hand. It runs the tests, builds, runs lint, creates a GitHub release tagged with the version in `package.json`, and publishes `dist/` to npm. A failing test or lint stops the run before the release is created or anything is published.
 - **`scripts/`** creates and removes git worktrees, for work on several branches at once, and manages stacked pull requests. [AGENTS.md](../../AGENTS.md) describes the commands. Nothing in it is published.
+- **`.herdr/workspace.toml`** lists the commands [herdr](https://herdr.dev) can start on demand in this project's workspace: install, tests in watch mode and the bundle build in watch mode. Nothing else reads it.
 - **`mise.toml`** pins the Node version used for development, managed by [mise](https://mise.jdx.dev).
 
 pnpm manages dependencies.

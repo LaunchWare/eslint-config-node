@@ -1,0 +1,25 @@
+# herdr workspace manifest for this repo.
+#
+# Lists the processes this project can start, so anyone using herdr gets the
+# same catalogue without copying it into their personal config. Started on
+# demand from the project's herdr workspace.
+#
+# There is deliberately no `cwd`, `label`, or `[[tab]]` here. Where the repo sits
+# on disk and which editor you open are personal, and belong in your own
+# ~/.config/herdr/workspaces/<name>.toml.
+#
+# Entirely inert if you do not use herdr.
+
+[[service]]
+name = "install"
+command = "pnpm install"
+
+[[service]]
+name = "test"
+command = "pnpm test --watch"
+
+# Lint loads this package's own dist/, so keep it fresh while editing the rules.
+# Bundles only: `pnpm build` also writes the type declarations.
+[[service]]
+name = "build"
+command = "pnpm exec rollup -c --watch"
