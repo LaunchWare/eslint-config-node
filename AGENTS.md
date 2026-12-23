@@ -9,3 +9,12 @@ This repository follows the Delta Documentation Standard (version 0.7).
 - **Changes** in progress are in `docs/changes/<id>/`. The archive (`docs/archive/`) is history and never describes the current system.
 - **A PR updates the docs it makes untrue,** in the same PR: the capability specs, the architecture overview, and the change's `spec-changes.md` if the build departed from it. A PR with no behavior change says "No behavior change" in its description.
 - **A small behavior change** may be a direct change, one PR with no change folder, when it passes the checklist in the standard's "Direct changes".
+
+## Parallel work with git worktrees
+
+The main checkout lives in a `root` directory, such as `~/work/eslint-config-node/root`. Each worktree sits beside it as `wt-<branch-slug>`.
+
+- `scripts/worktree-create.sh <branch> [--new] [--base main]`: adds the worktree, installs dependencies and builds, so `pnpm test` and `pnpm lint` work straight away
+- `scripts/worktree-remove.sh <branch> [--force]`: removes one worktree. The branch is kept. It refuses when there are uncommitted changes, unless `--force` is given to discard them
+
+Inside herdr, creating a worktree opens it as a workspace, and removing it closes the workspace.
