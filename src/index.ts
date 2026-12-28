@@ -103,13 +103,17 @@ export const getConfiguration = ({
         ],
         "import-x/no-default-export": "error",
         // Not the resolver's `bun` setting, which stops it from finding modules only Node has.
-        "import-x/no-unresolved": ["error", { ignore: ["^bun:"] }],
+        "import-x/no-unresolved": ["error", { ignore: ["^bun(:|$)"] }],
         "import-x/order": [
           "error",
           {
             groups: ["builtin", "external", "internal", "parent", "sibling", "index"],
             pathGroups: [
               // Bun counts these as built-in and Node does not. Group them the same way in both.
+              {
+                pattern: "bun",
+                group: "builtin",
+              },
               {
                 pattern: "bun:*",
                 group: "builtin",

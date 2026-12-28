@@ -15,7 +15,7 @@ This release supports TypeScript 5.0 to 6.0, and ESLint 9 and 10.
 
 - ESLint 10 is supported.
 - TypeScript 6.0 and version 4 of `eslint-import-resolver-typescript` are supported.
-- Imports that start with `bun:` are accepted in TypeScript files and grouped with the built-ins, whether or not ESLint runs under Bun.
+- Imports of `bun`, and imports that start with `bun:`, are accepted in TypeScript files and grouped with the built-ins, whether or not ESLint runs under Bun.
 
 ### Changed
 

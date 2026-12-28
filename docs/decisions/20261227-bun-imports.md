@@ -1,4 +1,4 @@
-# Accept `bun:` imports without an option
+# Accept Bun's imports without an option
 
 | Status        | accepted               |
 | :------------ | :--------------------- |
@@ -13,7 +13,7 @@ Under Node, version 4 of `eslint-import-resolver-typescript` does not resolve Bu
 
 ## Decision
 
-In TypeScript files, `import-x/no-unresolved` ignores names that start with `bun:`. This is always on. No Node project has such imports by accident, and the TypeScript compiler reports a `bun:` module that does not exist.
+In TypeScript files, `import-x/no-unresolved` ignores `bun`, Bun's main module, and names that start with `bun:`. This is always on. No Node project has such imports by accident, and the TypeScript compiler reports one that does not exist.
 
 `import-x/order` groups these imports with the built-ins. Left alone, it does so only when ESLint runs under Bun, and treats them as packages under Node.
 
@@ -25,4 +25,4 @@ In TypeScript files, `import-x/no-unresolved` ignores names that start with `bun
 
 ## Consequences
 
-ESLint alone does not report a misspelled `bun:` import. A project that sets its own options for `import-x/no-unresolved` replaces this one and has to repeat it.
+ESLint alone does not report a misspelled `bun:` import, or an import of `bun` in a project without its types. A project that sets its own options for `import-x/no-unresolved` replaces this one and has to repeat it.

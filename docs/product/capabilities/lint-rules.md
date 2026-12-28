@@ -152,7 +152,7 @@ The system SHALL report imports from two or more directories up in `.test.ts` fi
 
 ### Requirement: Bun imports
 
-The system SHALL accept imports whose names start with `bun:` in TypeScript files, and group them with the Node built-ins, whether or not ESLint runs under Bun. It does not check that the module exists: the TypeScript compiler does.
+The system SHALL accept imports of `bun`, and imports whose names start with `bun:`, in TypeScript files, and group them with the Node built-ins, whether or not ESLint runs under Bun. It does not check that the module exists: the TypeScript compiler does.
 
 #### Scenario: Bun's test module
 
@@ -162,7 +162,7 @@ The system SHALL accept imports whose names start with `bun:` in TypeScript file
 
 #### Scenario: Bun and Node built-ins together
 
-- **Given** a TypeScript file that imports `bun:test` directly above `node:path`, with a blank line before its first package import
+- **Given** a TypeScript file that imports `bun` and `bun:test` directly above `node:path`, with a blank line before its first package import
 - **When** ESLint checks it under Node or under Bun
 - **Then** the order is accepted
 

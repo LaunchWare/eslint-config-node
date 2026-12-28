@@ -7,7 +7,7 @@
 - **Peer ranges:** `typescript` `>=5.0.0 <6.1.0`, the same upper limit as typescript-eslint and `@launchware/eslint-config-react` 0.3.0; `eslint-import-resolver-typescript` `^3.10.1 || ^4.0.0`; `typescript-eslint` `^8.58.0`, the first version that accepts TypeScript 6. `eslint` is unchanged. `eslint-plugin-import` and `eslint-config-prettier` are no longer peers.
 - **`tslib`** is a dependency, because the built files require it.
 - **Test seams:** `lintFixture`, which lints a fixture with the shared config, and an install check that packs the package and installs it in a new project.
-- **Decisions:** [Stay on `@eslint/js` 9](../../decisions/20261227-eslint-js-9.md), [Accept underscore names only where they are needed](../../decisions/20261227-underscore-names.md), [Accept `bun:` imports without an option](../../decisions/20261227-bun-imports.md)
+- **Decisions:** [Stay on `@eslint/js` 9](../../decisions/20261227-eslint-js-9.md), [Accept underscore names only where they are needed](../../decisions/20261227-underscore-names.md), [Accept Bun's imports without an option](../../decisions/20261227-bun-imports.md)
 
 ## Stories
 
