@@ -14,8 +14,8 @@
   "scripts": {
     "build": "rollup -c && tsc --emitDeclarationOnly --declarationDir dist/types",
     "lint": "eslint",
-    "test": "NODE_OPTIONS=--experimental-vm-modules jest --testPathIgnorePatterns tests/install",
-    "test:install": "pnpm build && NODE_OPTIONS=--experimental-vm-modules jest tests/install"
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest",
+    "test:install": "pnpm build && NODE_OPTIONS=--experimental-vm-modules jest --testPathIgnorePatterns /node_modules/ --testPathPatterns tests/install"
   },
   "types": "./types/index.d.ts",
   "devDependencies": {
