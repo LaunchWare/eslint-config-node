@@ -29,6 +29,7 @@ LaunchWare's TypeScript projects follow one set of lint rules without each proje
 - **No global variables are declared.** Using `console`, `process` or a test function such as `describe` in a JavaScript file is reported as undefined. Declare the globals a project uses in its own ESLint config.
 - **Undefined names in TypeScript need a type check.** ESLint does not report them, so a project that lints but never runs the TypeScript compiler misses them.
 - **Some file types are missed.** The shared config does not match `.mts` or `.cts` files, so ESLint skips them unless another config includes them. The test import rule does not apply to `.test.tsx` files.
+- **The ES module build contains CommonJS code.** `esm/eslint-config-node.js` uses `require`. Node loads the package correctly with both `import` and `require`, but a tool that expects ES module syntax in that file may not.
 - **The npm page has no README.** The published package leaves out `README.md` and `LICENSE`. Read them in the GitHub repository.
 
 ## Glossary

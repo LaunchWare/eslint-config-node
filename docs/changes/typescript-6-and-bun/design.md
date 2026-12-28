@@ -28,7 +28,7 @@ One PR of ordered commits, ending with the version and changelog of 0.3.0. A mai
 - [x] An unused variable in a TypeScript file is reported once.
 - [x] Unused parameters, caught errors and array destructuring elements that start with an underscore are accepted. Other unused variables that start with one are reported.
 - [x] `bun:` imports are accepted in TypeScript files. Node's own modules still resolve, and a package that does not exist is still reported.
-- [ ] The version is 0.3.0, and the changelog describes everything that changed since 0.2.3.
+- [x] The version is 0.3.0, and the changelog describes everything that changed since 0.2.3.
 
 **Spec changes applied:** all entries.
 
