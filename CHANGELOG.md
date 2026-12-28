@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - TypeScript 6.0 and version 4 of `eslint-import-resolver-typescript` are supported.
+- Imports that start with `bun:` are accepted in TypeScript files and grouped with the built-ins, whether or not ESLint runs under Bun.
 
 ### Changed
 

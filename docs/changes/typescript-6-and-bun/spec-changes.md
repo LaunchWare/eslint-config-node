@@ -40,6 +40,22 @@ The system SHALL apply the recommended rules of ESLint and `eslint-plugin-import
 - **When** ESLint checks it
 - **Then** it reports an error
 
+### MODIFIED Requirement: Import order
+
+The system SHALL require imports in TypeScript files to be grouped in this order, with a blank line between groups: Node and Bun built-ins, external packages, internal modules, parent directories, the same directory, then the directory's index.
+
+#### Scenario: Package before a built-in
+
+- **Given** a TypeScript file that imports `eslint` before `node:fs`
+- **When** ESLint checks it
+- **Then** it reports an error
+
+#### Scenario: No blank line between groups
+
+- **Given** a TypeScript file with a built-in import directly above a package import
+- **When** ESLint checks it
+- **Then** it reports an error
+
 ### MODIFIED Requirement: No unused variables
 
 The system SHALL report variables and imports that are never used, once each. In TypeScript files, it SHALL accept unused parameters, caught errors and array destructuring elements whose names start with an underscore.
@@ -64,7 +80,7 @@ The system SHALL report variables and imports that are never used, once each. In
 
 ### ADDED Requirement: Bun imports
 
-The system SHALL accept imports whose names start with `bun:` in TypeScript files, whether or not ESLint runs under Bun. It does not check that the module exists: the TypeScript compiler does.
+The system SHALL accept imports whose names start with `bun:` in TypeScript files, and group them with the Node built-ins, whether or not ESLint runs under Bun. It does not check that the module exists: the TypeScript compiler does.
 
 #### Scenario: Bun's test module
 
@@ -72,8 +88,14 @@ The system SHALL accept imports whose names start with `bun:` in TypeScript file
 - **When** ESLint checks it under Node
 - **Then** the import is accepted
 
+#### Scenario: Bun and Node built-ins together
+
+- **Given** a TypeScript file that imports `bun:test` directly above `node:path`, with a blank line before its first package import
+- **When** ESLint checks it under Node or under Bun
+- **Then** the order is accepted
+
 #### Scenario: Node module that Bun lacks
 
 - **Given** a TypeScript file that imports `node:sqlite`
-- **When** ESLint checks it
+- **When** ESLint checks it under Node
 - **Then** the import is accepted

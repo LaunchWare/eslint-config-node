@@ -15,6 +15,8 @@ Under Node, version 4 of `eslint-import-resolver-typescript` does not resolve Bu
 
 In TypeScript files, `import-x/no-unresolved` ignores names that start with `bun:`. This is always on. No Node project has such imports by accident, and the TypeScript compiler reports a `bun:` module that does not exist.
 
+`import-x/order` groups these imports with the built-ins. Left alone, it does so only when ESLint runs under Bun, and treats them as packages under Node.
+
 ## Alternatives Considered
 
 - **The resolver's `bun: true` setting:** ruled out because it replaces the resolver's check for Node's modules with Bun's list. `node:sqlite`, `node:sea`, `node:test/reporters` and `node:inspector/promises` are then reported as unresolved.

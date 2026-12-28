@@ -30,7 +30,7 @@ The system SHALL apply the recommended rules of ESLint and `eslint-plugin-import
 
 ### Requirement: Import order
 
-The system SHALL require imports in TypeScript files to be grouped in this order, with a blank line between groups: Node built-ins, external packages, internal modules, parent directories, the same directory, then the directory's index.
+The system SHALL require imports in TypeScript files to be grouped in this order, with a blank line between groups: Node and Bun built-ins, external packages, internal modules, parent directories, the same directory, then the directory's index.
 
 #### Scenario: Package before a built-in
 
@@ -130,4 +130,26 @@ The system SHALL report imports from two or more directories up in `.test.ts` fi
 
 - **Given** a `.test.ts` file that imports `../x`
 - **When** ESLint checks it
+- **Then** the import is accepted
+
+### Requirement: Bun imports
+
+The system SHALL accept imports whose names start with `bun:` in TypeScript files, and group them with the Node built-ins, whether or not ESLint runs under Bun. It does not check that the module exists: the TypeScript compiler does.
+
+#### Scenario: Bun's test module
+
+- **Given** a TypeScript file that imports `bun:test`
+- **When** ESLint checks it under Node
+- **Then** the import is accepted
+
+#### Scenario: Bun and Node built-ins together
+
+- **Given** a TypeScript file that imports `bun:test` directly above `node:path`, with a blank line before its first package import
+- **When** ESLint checks it under Node or under Bun
+- **Then** the order is accepted
+
+#### Scenario: Node module that Bun lacks
+
+- **Given** a TypeScript file that imports `node:sqlite`
+- **When** ESLint checks it under Node
 - **Then** the import is accepted
