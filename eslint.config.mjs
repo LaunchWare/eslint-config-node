@@ -15,15 +15,19 @@ export default [
     files: ["tests/**/*.ts"],
     languageOptions: {
       globals: {
+        NodeJS: "readonly",
         __dirname: "readonly",
+        afterAll: "readonly",
+        beforeAll: "readonly",
         describe: "readonly",
         expect: "readonly",
+        process: "readonly",
         test: "readonly",
       },
     },
   },
   {
-    // The fixtures break the rules on purpose.
-    ignores: ["dist/**/*", "tests/fixtures/**/*"],
+    // The fixtures and the install project break the rules on purpose.
+    ignores: ["dist/**/*", "tests/fixtures/**/*", "tests/install/project/"],
   },
 ]

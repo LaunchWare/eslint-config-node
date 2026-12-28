@@ -23,7 +23,7 @@ One PR of ordered commits, ending with the version and changelog of 0.3.0. A mai
 
 #### Acceptance Criteria
 
-- [ ] A new project with TypeScript 6.0 and version 4 of the import resolver installs the package with npm and pnpm refusing peer conflicts, on ESLint 9 and on ESLint 10, and lints with it.
+- [x] A new project with TypeScript 6.0 and version 4 of the import resolver installs the package with npm and pnpm refusing peer conflicts, on ESLint 9 and on ESLint 10, and lints with it.
 - [ ] Names declared by type packages are not reported as undefined in TypeScript files. Undefined names in JavaScript files still are.
 - [ ] An unused variable in a TypeScript file is reported once.
 - [ ] Unused parameters, caught errors and array destructuring elements that start with an underscore are accepted. Other unused variables that start with one are reported.

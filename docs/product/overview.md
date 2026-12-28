@@ -29,8 +29,6 @@ LaunchWare's TypeScript projects follow one set of lint rules without each proje
 - **No global variables are declared.** Using `console`, `process` or a test function such as `describe` is reported as undefined, in TypeScript and JavaScript. Declare the globals a project uses in its own ESLint config.
 - **Unused variables in TypeScript are reported twice,** by ESLint's own rule and by typescript-eslint's.
 - **Some file types are missed.** The shared config does not match `.mts` or `.cts` files, so ESLint skips them unless another config includes them. The test import rule does not apply to `.test.tsx` files.
-- **The accepted range for `eslint-import-resolver-typescript` is too wide.** It includes version 3.6.3, which lacks a function the config calls. This repository is tested with 4.3.1, which is outside the range, so a package manager may warn about it.
-- **Two required peer packages are unused:** `eslint-config-prettier` and `eslint-plugin-import`.
 - **The npm page has no README.** The published package leaves out `README.md` and `LICENSE`. Read them in the GitHub repository.
 
 ## Glossary
