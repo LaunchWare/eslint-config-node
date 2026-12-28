@@ -86,11 +86,23 @@ The system SHALL report `console` calls in TypeScript files.
 
 ### Requirement: No unused variables
 
-The system SHALL report variables and imports that are never used, once each.
+The system SHALL report variables and imports that are never used, once each. In TypeScript files, it SHALL accept unused parameters, caught errors and array destructuring elements whose names start with an underscore.
 
 #### Scenario: Unused import
 
 - **Given** a TypeScript file with an import it does not use
+- **When** ESLint checks it
+- **Then** it reports an error
+
+#### Scenario: Unused parameter with an underscore
+
+- **Given** a TypeScript function whose last parameter is `_request` and is never used
+- **When** ESLint checks it
+- **Then** the parameter is accepted
+
+#### Scenario: Unused variable with an underscore
+
+- **Given** a TypeScript file that declares `const _total = 1` and never uses it
 - **When** ESLint checks it
 - **Then** it reports an error
 

@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- In TypeScript files, unused parameters, caught errors and array destructuring elements are accepted when their names start with an underscore. Unused variables and imports are still reported.
 - ESLint's `no-undef` rule is off in TypeScript files. Names that type packages declare, such as `process`, are no longer reported, and the TypeScript compiler reports undefined ones.
 - `eslint-import-resolver-typescript` must be 3.10.1 or later, and `typescript-eslint` 8.58 or later.
 - `eslint-config-prettier` and `eslint-plugin-import` are no longer peer dependencies, because the package does not use them. `eslint-plugin-import` stopped npm from installing the package with ESLint 10.

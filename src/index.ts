@@ -84,7 +84,15 @@ export const getConfiguration = ({
         // @typescript-eslint/no-unused-vars does the same check, and understands types.
         "no-unused-vars": "off",
         "@typescript-eslint/no-var-requires": 0,
-        "@typescript-eslint/no-unused-vars": ["error"],
+        // Position or syntax can require these names. An unused variable or import can be deleted.
+        "@typescript-eslint/no-unused-vars": [
+          "error",
+          {
+            argsIgnorePattern: "^_",
+            caughtErrorsIgnorePattern: "^_",
+            destructuredArrayIgnorePattern: "^_",
+          },
+        ],
         "import-x/no-default-export": "error",
         "import-x/order": [
           "error",
