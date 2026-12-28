@@ -12,18 +12,7 @@ export default [
     languageOptions: { globals: { module: "writable" } },
   },
   {
-    files: ["tests/**/*.ts"],
-    languageOptions: {
-      globals: {
-        __dirname: "readonly",
-        describe: "readonly",
-        expect: "readonly",
-        test: "readonly",
-      },
-    },
-  },
-  {
-    // The fixtures break the rules on purpose.
-    ignores: ["dist/**/*", "tests/fixtures/**/*"],
+    // The fixtures and the install project break the rules on purpose.
+    ignores: ["dist/**/*", "tests/fixtures/**/*", "tests/install/project/"],
   },
 ]

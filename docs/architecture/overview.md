@@ -15,7 +15,7 @@ Current state only. Rationale lives in [decisions](../decisions/).
 
 - **`src/index.ts`** holds all the source: the `getConfiguration` function and the rules.
 - **`rollup.config.mjs`** builds the two bundles, copies `package.json` into `dist/`, and marks the CommonJS folder as CommonJS. `tsc` then writes the types.
-- **`tests/`** runs ESLint with the shared config on files in `tests/fixtures/`. `tests/tsconfig.json` includes the fixtures so that typescript-eslint can parse them.
+- **`tests/`** runs ESLint with the shared config on files in `tests/fixtures/`. `tests/tsconfig.json` includes the fixtures so that typescript-eslint can parse them. `tests/install/` packs the build and installs it in new projects with npm and pnpm, on the oldest and newest supported versions. It needs network access, so it runs with `pnpm test:install` and not with `pnpm test`.
 - **`eslint.config.mjs`** lints this repository with its own build, so `pnpm build` must run before `pnpm lint`.
 - **`.github/workflows/release.yml`** is started by hand, on `main`. On any other branch, both of its jobs are skipped. The first job runs the tests, builds, runs lint and packs `dist/`. The second runs only if the first passes: it publishes the packed file to npm, then creates a GitHub release tagged with the version in `package.json`. Only the second job has permission to publish, and it installs no dependencies. npm accepts the package through [trusted publishing](../decisions/20261223-npm-trusted-publishing.md): the package's settings on npm name this repository and `release.yml`, and the workflow uses no npm token. The `repository` field in `package.json` has to match the repository.
 - **`scripts/`** creates and removes git worktrees, for work on several branches at once, and manages stacked pull requests. [AGENTS.md](../../AGENTS.md) describes the commands. Nothing in it is published.
@@ -44,7 +44,7 @@ The published package root is `dist/`:
 
 It returns `meta` (`name` and `version`) and `configs.recommended`. The behavior of each is in the [Shared config](../product/capabilities/shared-config.md) spec.
 
-`typescript-eslint` is both a dependency and a peer dependency. ESLint, `eslint-plugin-import-x`, the import resolver and TypeScript are peers.
+`typescript-eslint` is both a dependency and a peer dependency. ESLint, `eslint-plugin-import-x`, the import resolver and TypeScript are peers. Their ranges in `package.json` are part of the contract. `@eslint/js` stays on version 9 [while the package supports ESLint 9](../decisions/20261227-eslint-js-9.md).
 
 ## Invariants
 

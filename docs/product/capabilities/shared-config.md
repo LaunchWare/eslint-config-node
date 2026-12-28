@@ -72,3 +72,13 @@ The system SHALL return the package's name and version as `meta`.
 
 - **When** a project calls `getConfiguration`
 - **Then** `meta.version` is the version of the installed package
+
+### Requirement: Supported versions
+
+The system SHALL install and load, without peer dependency conflicts, in a project that uses TypeScript 5.0 to 6.0, ESLint 9 or 10, and `eslint-import-resolver-typescript` 3.10.1 or later, including version 4.
+
+#### Scenario: New TypeScript 6 project
+
+- **Given** a new project with TypeScript 6.0, ESLint 9 or 10, and the peer packages
+- **When** the project installs the package with a package manager that refuses peer conflicts
+- **Then** the install succeeds and ESLint checks files with the LaunchWare rules

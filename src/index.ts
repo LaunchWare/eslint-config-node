@@ -79,14 +79,45 @@ export const getConfiguration = ({
         ],
       },
       rules: {
+        // TypeScript reports undefined names itself, and knows the ones that type packages declare.
+        "no-undef": "off",
+        // These report valid TypeScript: overloads, a type and a value that share a name, and getters
+        // whose switch covers every case. The compiler does the same checks correctly.
+        "no-redeclare": "off",
+        // Only early versions of ESLint 9 report method overloads. `pnpm test:install` covers them.
+        "no-dupe-class-members": "off",
+        "getter-return": "off",
+        // @typescript-eslint/no-unused-vars does the same check, and understands types.
+        "no-unused-vars": "off",
         "@typescript-eslint/no-var-requires": 0,
-        "@typescript-eslint/no-unused-vars": ["error"],
+        // Position or syntax can require these names. An unused variable or import can be deleted.
+        "@typescript-eslint/no-unused-vars": [
+          "error",
+          {
+            argsIgnorePattern: "^_",
+            caughtErrorsIgnorePattern: "^_",
+            destructuredArrayIgnorePattern: "^_",
+            // Deleting the name would put the property back into the rest object.
+            ignoreRestSiblings: true,
+          },
+        ],
         "import-x/no-default-export": "error",
+        // Not the resolver's `bun` setting, which stops it from finding modules only Node has.
+        "import-x/no-unresolved": ["error", { ignore: ["^bun(:|$)"] }],
         "import-x/order": [
           "error",
           {
             groups: ["builtin", "external", "internal", "parent", "sibling", "index"],
             pathGroups: [
+              // Bun counts these as built-in and Node does not. Group them the same way in both.
+              {
+                pattern: "bun",
+                group: "builtin",
+              },
+              {
+                pattern: "bun:*",
+                group: "builtin",
+              },
               {
                 pattern: "@/**",
                 group: "internal",
