@@ -80,7 +80,7 @@ describe("installation", () => {
           `eslint@${eslint}`,
           `typescript@${typescript}`,
           `eslint-import-resolver-typescript@${resolver}`,
-          "eslint-plugin-import-x@^4.16.0",
+          "eslint-plugin-import-x@^4.16.2",
           "typescript-eslint@^8.58.0",
         ],
         { cwd: project, env }

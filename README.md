@@ -15,7 +15,7 @@ pnpm add -D @launchware/eslint-config-node eslint typescript@6.0 typescript-esli
 | ESLint                              | 9 and 10                |
 | TypeScript                          | 5.0 to 6.0              |
 | `typescript-eslint`                 | 8.58 or later 8.x       |
-| `eslint-plugin-import-x`            | 4.16 or later 4.x       |
+| `eslint-plugin-import-x`            | 4.16.2 or later 4.x     |
 | `eslint-import-resolver-typescript` | 3.10.1 or later, or 4.x |
 
 Name the TypeScript version. Without it, you get TypeScript 7, which `typescript-eslint` does not support yet.

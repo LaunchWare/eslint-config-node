@@ -37,7 +37,7 @@ importers:
         specifier: ^4.3.1
         version: 4.3.1(eslint-plugin-import-x@4.16.2(@typescript-eslint/utils@8.77.0(eslint@10.0.3(jiti@2.4.0))(typescript@6.0.3))(eslint-import-resolver-node@0.3.9)(eslint@10.0.3(jiti@2.4.0)))(eslint-plugin-import@2.31.0)(eslint@10.0.3(jiti@2.4.0))
       eslint-plugin-import-x:
-        specifier: ^4.16.0
+        specifier: ^4.16.2
         version: 4.16.2(@typescript-eslint/utils@8.77.0(eslint@10.0.3(jiti@2.4.0))(typescript@6.0.3))(eslint-import-resolver-node@0.3.9)(eslint@10.0.3(jiti@2.4.0))
       jest:
         specifier: ^30.0.4
@@ -677,10 +677,6 @@ packages:
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
       typescript: '>=4.8.4 <6.1.0'
-
-  '@typescript-eslint/types@8.57.0':
-    resolution: {integrity: sha512-dTLI8PEXhjUC7B9Kre+u0XznO696BhXcTlOn0/6kf1fHaQW8+VjJAVHJ3eTI14ZapTxdkOmc80HblPQLaEeJdg==}
-    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@typescript-eslint/types@8.77.0':
     resolution: {integrity: sha512-NHEz9nEsuZ/r0TdZsix3DesI3E6RYtkg/AjvomHxMQxh0/UCmLf9Ie2SJ08gxosqbygj/GHlMl//cnaIjxb8aA==}
@@ -3238,8 +3234,6 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@typescript-eslint/types@8.57.0': {}
-
   '@typescript-eslint/types@8.77.0': {}
 
   '@typescript-eslint/typescript-estree@8.77.0(typescript@6.0.3)':
@@ -3853,14 +3847,14 @@ snapshots:
   eslint-plugin-import-x@4.16.2(@typescript-eslint/utils@8.77.0(eslint@10.0.3(jiti@2.4.0))(typescript@6.0.3))(eslint-import-resolver-node@0.3.9)(eslint@10.0.3(jiti@2.4.0)):
     dependencies:
       '@package-json/types': 0.0.12
-      '@typescript-eslint/types': 8.57.0
+      '@typescript-eslint/types': 8.77.0
       comment-parser: 1.4.5
-      debug: 4.4.1
+      debug: 4.4.3
       eslint: 10.0.3(jiti@2.4.0)
       eslint-import-context: 0.1.9(unrs-resolver@1.11.0)
       is-glob: 4.0.3
-      minimatch: 9.0.5
-      semver: 7.7.2
+      minimatch: 10.2.4
+      semver: 7.8.6
       stable-hash-x: 0.2.0
       unrs-resolver: 1.11.0
     optionalDependencies:
