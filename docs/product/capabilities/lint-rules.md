@@ -8,11 +8,23 @@ Reports code that departs from LaunchWare's conventions, for developers working 
 
 ### Requirement: General recommended rules
 
-The system SHALL apply the recommended rules of ESLint and `eslint-plugin-import-x` to TypeScript and JavaScript files.
+The system SHALL apply the recommended rules of ESLint and `eslint-plugin-import-x` to TypeScript and JavaScript files. It SHALL leave undefined names in TypeScript files to the TypeScript compiler, which knows the names that type packages declare.
 
 #### Scenario: Import that does not resolve
 
 - **Given** a file that imports a module that does not exist
+- **When** ESLint checks it
+- **Then** it reports an error
+
+#### Scenario: Global name in TypeScript
+
+- **Given** a TypeScript file that uses `process` and the type `NodeJS.ProcessEnv`
+- **When** ESLint checks it
+- **Then** neither name is reported
+
+#### Scenario: Undefined name in JavaScript
+
+- **Given** a JavaScript file that uses a name nothing declares
 - **When** ESLint checks it
 - **Then** it reports an error
 
@@ -74,7 +86,7 @@ The system SHALL report `console` calls in TypeScript files.
 
 ### Requirement: No unused variables
 
-The system SHALL report variables and imports that are never used.
+The system SHALL report variables and imports that are never used, once each.
 
 #### Scenario: Unused import
 

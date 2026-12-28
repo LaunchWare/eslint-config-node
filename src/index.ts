@@ -79,6 +79,10 @@ export const getConfiguration = ({
         ],
       },
       rules: {
+        // TypeScript reports undefined names itself, and knows the ones that type packages declare.
+        "no-undef": "off",
+        // @typescript-eslint/no-unused-vars does the same check, and understands types.
+        "no-unused-vars": "off",
         "@typescript-eslint/no-var-requires": 0,
         "@typescript-eslint/no-unused-vars": ["error"],
         "import-x/no-default-export": "error",
