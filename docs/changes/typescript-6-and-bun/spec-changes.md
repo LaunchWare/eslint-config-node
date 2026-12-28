@@ -20,7 +20,7 @@ The system SHALL install and load, without peer dependency conflicts, in a proje
 
 ### MODIFIED Requirement: General recommended rules
 
-The system SHALL apply the recommended rules of ESLint and `eslint-plugin-import-x` to TypeScript and JavaScript files. It SHALL leave undefined names in TypeScript files to the TypeScript compiler, which knows the names that type packages declare.
+The system SHALL apply the recommended rules of ESLint and `eslint-plugin-import-x` to TypeScript and JavaScript files. It SHALL leave undefined names in TypeScript files to the TypeScript compiler, which knows the names that type packages declare. It SHALL also leave repeated declarations and getters that do not return a value to the compiler, because ESLint's own checks report valid TypeScript.
 
 #### Scenario: Import that does not resolve
 
@@ -33,6 +33,18 @@ The system SHALL apply the recommended rules of ESLint and `eslint-plugin-import
 - **Given** a TypeScript file that uses `process` and the type `NodeJS.ProcessEnv`
 - **When** ESLint checks it
 - **Then** neither name is reported
+
+#### Scenario: Function overloads
+
+- **Given** a TypeScript file that declares two overloads of a function or method and its implementation
+- **When** ESLint checks it
+- **Then** no declaration is reported as repeated
+
+#### Scenario: Getter that covers every case
+
+- **Given** a TypeScript getter that returns from every case of an exhaustive `switch`
+- **When** ESLint checks it
+- **Then** the getter is accepted
 
 #### Scenario: Undefined name in JavaScript
 

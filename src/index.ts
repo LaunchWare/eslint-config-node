@@ -81,6 +81,12 @@ export const getConfiguration = ({
       rules: {
         // TypeScript reports undefined names itself, and knows the ones that type packages declare.
         "no-undef": "off",
+        // These report valid TypeScript: overloads, a type and a value that share a name, and getters
+        // whose switch covers every case. The compiler does the same checks correctly.
+        "no-redeclare": "off",
+        // Only early versions of ESLint 9 report method overloads. `pnpm test:install` covers them.
+        "no-dupe-class-members": "off",
+        "getter-return": "off",
         // @typescript-eslint/no-unused-vars does the same check, and understands types.
         "no-unused-vars": "off",
         "@typescript-eslint/no-var-requires": 0,

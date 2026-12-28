@@ -27,7 +27,7 @@ LaunchWare's TypeScript projects follow one set of lint rules without each proje
 - **Two copies of typescript-eslint stop ESLint.** If another config, such as nx's, registers a different copy of the `@typescript-eslint` plugin, ESLint stops with `Cannot redefine plugin "@typescript-eslint"`. Dedupe `typescript-eslint` so that the project has one copy.
 - **The options are all required by the types.** In a type-checked config file, `getConfiguration({ tsconfigRootDir })` is a type error. Pass `project: undefined` and `allowDefaultProject: undefined` as well. JavaScript config files are unaffected.
 - **No global variables are declared.** Using `console`, `process` or a test function such as `describe` in a JavaScript file is reported as undefined. Declare the globals a project uses in its own ESLint config.
-- **Undefined names in TypeScript need a type check.** ESLint does not report them, so a project that lints but never runs the TypeScript compiler misses them.
+- **Some mistakes in TypeScript need a type check.** ESLint does not report undefined names, repeated declarations or getters that do not return a value, so a project that lints but never runs the TypeScript compiler misses them.
 - **Some file types are missed.** The shared config does not match `.mts` or `.cts` files, so ESLint skips them unless another config includes them. The test import rule does not apply to `.test.tsx` files.
 - **The ES module build contains CommonJS code.** `esm/eslint-config-node.js` uses `require`. Node loads the package correctly with both `import` and `require`, but a tool that expects ES module syntax in that file may not.
 - **The npm page has no README.** The published package leaves out `README.md` and `LICENSE`. Read them in the GitHub repository.
