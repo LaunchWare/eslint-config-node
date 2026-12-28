@@ -1,0 +1,79 @@
+# Spec Changes: typescript-6-and-bun
+
+The exact edits this change makes to the capability specs. Each entry carries the full text it will have in the spec. Story PRs apply entries as they ship; `delta-archive` applies anything left and then freezes this file in the archive.
+
+Operations: ADDED, MODIFIED (full replacement text), REMOVED (with a reason), RENAMED.
+
+## capabilities/shared-config.md
+
+### ADDED Requirement: Supported versions
+
+The system SHALL install and load, without peer dependency conflicts, in a project that uses TypeScript 5.0 to 6.0, ESLint 9 or 10, and `eslint-import-resolver-typescript` 3.10.1 or later, including version 4.
+
+#### Scenario: New TypeScript 6 project
+
+- **Given** a new project with TypeScript 6.0, ESLint 9 or 10, and the peer packages
+- **When** the project installs the package with a package manager that refuses peer conflicts
+- **Then** the install succeeds and ESLint checks files with the LaunchWare rules
+
+## capabilities/lint-rules.md
+
+### MODIFIED Requirement: General recommended rules
+
+The system SHALL apply the recommended rules of ESLint and `eslint-plugin-import-x` to TypeScript and JavaScript files. It SHALL leave undefined names in TypeScript files to the TypeScript compiler, which knows the names that type packages declare.
+
+#### Scenario: Import that does not resolve
+
+- **Given** a file that imports a module that does not exist
+- **When** ESLint checks it
+- **Then** it reports an error
+
+#### Scenario: Global name in TypeScript
+
+- **Given** a TypeScript file that uses `process` and the type `NodeJS.ProcessEnv`
+- **When** ESLint checks it
+- **Then** neither name is reported
+
+#### Scenario: Undefined name in JavaScript
+
+- **Given** a JavaScript file that uses a name nothing declares
+- **When** ESLint checks it
+- **Then** it reports an error
+
+### MODIFIED Requirement: No unused variables
+
+The system SHALL report variables and imports that are never used, once each. In TypeScript files, it SHALL accept unused parameters, caught errors and array destructuring elements whose names start with an underscore.
+
+#### Scenario: Unused import
+
+- **Given** a TypeScript file with an import it does not use
+- **When** ESLint checks it
+- **Then** it reports an error
+
+#### Scenario: Unused parameter with an underscore
+
+- **Given** a TypeScript function whose last parameter is `_request` and is never used
+- **When** ESLint checks it
+- **Then** the parameter is accepted
+
+#### Scenario: Unused variable with an underscore
+
+- **Given** a TypeScript file that declares `const _total = 1` and never uses it
+- **When** ESLint checks it
+- **Then** it reports an error
+
+### ADDED Requirement: Bun imports
+
+The system SHALL accept imports whose names start with `bun:` in TypeScript files, whether or not ESLint runs under Bun. It does not check that the module exists: the TypeScript compiler does.
+
+#### Scenario: Bun's test module
+
+- **Given** a TypeScript file that imports `bun:test`
+- **When** ESLint checks it under Node
+- **Then** the import is accepted
+
+#### Scenario: Node module that Bun lacks
+
+- **Given** a TypeScript file that imports `node:sqlite`
+- **When** ESLint checks it
+- **Then** the import is accepted
