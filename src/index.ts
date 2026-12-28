@@ -97,6 +97,8 @@ export const getConfiguration = ({
             argsIgnorePattern: "^_",
             caughtErrorsIgnorePattern: "^_",
             destructuredArrayIgnorePattern: "^_",
+            // Deleting the name would put the property back into the rest object.
+            ignoreRestSiblings: true,
           },
         ],
         "import-x/no-default-export": "error",

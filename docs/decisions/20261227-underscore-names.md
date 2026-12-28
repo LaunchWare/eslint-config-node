@@ -13,7 +13,7 @@ Developers start a name with an underscore to say that it is unused on purpose. 
 
 ## Decision
 
-In TypeScript files, unused parameters, caught errors and array destructuring elements are accepted when their names start with an underscore. Their position or syntax can require a name that nothing uses. Unused variables and imports are always reported, because they can be deleted.
+In TypeScript files, unused parameters, caught errors and array destructuring elements are accepted when their names start with an underscore. Their position or syntax can require a name that nothing uses. A property named beside a rest element, such as `secret` in `const { secret, ...rest } = user`, is accepted with or without an underscore: deleting it would put the property back into `rest`. Other unused variables and imports are always reported, because they can be deleted.
 
 ## Alternatives Considered
 
